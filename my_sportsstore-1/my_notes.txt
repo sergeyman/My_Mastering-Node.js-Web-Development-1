@@ -1,0 +1,63 @@
+/tsconfig.json
+	{ "extends": "", "compilerOptions": {...}, "include": [] }
+/src/config
+	enviroments.ts
+		enum Env
+		getEnviroment()
+	merge.ts
+		const merge = (target: any, source: any): any
+	index.ts
+		+{ getEnviroment, Env }
+		+{ merge }
+
+		+process.env.SERVER_CONFIG ?? "server.config.json"
+
+		const getConfig = (path: string, defaultVal: any = undfined): any
+
+/src/helpers/
+	env.ts
+		+{ Env, getEnviroment }
+
+		const isDevelopment = (value: any) 
+	index.ts
+		+{ getConfig }
+		...
+
+		const createTemplates = (app: Express)
+
+/src/routes
+	catalog.ts
+		const createCatalogRoutes = (app: Express)
+	index.ts
+		+{ createCatalogRoutes }
+
+		export const createRoutes = (app: Express)
+			++catalog.createCatalogRoutes(app)
+
+/templates
+	index.hbr
+	main_layout.hbr
+	
+	/layouts			// ?## HTTP Server listening on port 5000 Error: ENOENT: no such file or directory, open 'F:\Projects\VSCode\My_Mastering-Node.js-Web-Development-1\my_sportsstore-1\templates\layouts\main_layout.handlebars'
+		main_layout.hbr
+*servet.config.json
+
+/server.config.json
+	{ "http": {...}, "templates": { "location: "", "config": {}} }
+
+/src/server.ts
+	+{ getConfig } from "./config"
+	+{ createRoutes } from "./routes"
+	+{ createTemplates } from "./helpers"
+	
+	getConfig("http:port", 5000)
+	const expressApp
+
+	createTemplates(expressApp)
+
+	// expressApp.get("/", (req, resp) => { ... }
+	createRoutes(expressApp)
+
+	createServer(expressApp)
+
+	serverl.listen(port, () => "")

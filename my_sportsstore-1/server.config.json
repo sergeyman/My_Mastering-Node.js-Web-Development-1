@@ -1,0 +1,17 @@
+{
+  "http": {
+    "port": 5000
+  },
+  "templates": {
+    "location": "templates",
+    "config": {
+      "layoutDir": "templates",
+      "defaultLayout": "main_layout.handlebars",
+      "partialsDir": "templates"
+    }
+  },
+  "errors": {
+    "400": "not_found",
+    "500": "error"
+  }
+}
